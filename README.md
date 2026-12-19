@@ -1,24 +1,33 @@
-## Hey there 👋
+# Football Standings 2026-27 (SQL)
 
-I'm Abubakar Hamza, an Electrical and Electronics Engineering graduate with an interest in Data Analytics and Business Intelligence.
+A MySQL database of 2026-27 league standings with SQL views and example analysis queries.
 
-I work with SQL, MySQL, Excel, Tableau, Power BI, and Python to explore data, analyze trends, identify patterns, and turn raw data into useful insights.
+## Competitions included
 
-I enjoy working on practical projects across different areas, including business, technology, sports, and other real-world topics. I'm always open to exploring new datasets and solving different analytical problems.
+Premier League, La Liga, Bundesliga, Serie A, Saudi Pro League, Süper Lig and the UEFA Champions League (league phase), 150 team rows in total.
 
-This GitHub profile is where I share my projects, SQL scripts, analysis, and dashboards.
+## What's inside `football.sql`
 
-## Tools & Tech
-- SQL and MySQL for database management and data analysis
-- Microsoft Excel for data analysis
-- Tableau and Power BI for data visualization
-- Python for data analysis
+- **Tables:** `competitions` and `team_standings`
+- **Derived columns:** points per game, goal difference per game, win % and points efficiency %
+- **Views:** a cross-league points-per-game ranking, a domestic vs Champions League comparison, and one performance view per competition
+- **Data quality checks** and **example analysis queries** at the end of the file
 
-## A Bit About Me
-- 🎓 Electrical and Electronics Engineering graduate
-- 📊 Interested in data analytics and business intelligence
-- 🌍 Enjoy exploring data across different fields, from business and technology to sports and beyond.
-- 💻 Enjoy solving real-world problems through data
-- 📈 Interested in discovering patterns and insights through data
-- 🤝 Open to collaborating on data analytics projects
-- 🎯 Interested in Data Analyst and Business Intelligence opportunities
+## How to run
+
+> **Warning:** the script starts with `DROP DATABASE IF EXISTS football_2627;`. Rename the database in the script if you already have one with that name.
+
+```bash
+mysql -u your_user -p < football.sql
+```
+
+Tested on MariaDB 10.11 (MySQL-compatible). It should also work on MySQL 8.
+
+## Data notes
+
+- Each competition has its own "as of" date, from 2026-12-12 to 2026-12-15 (see the `as_of_date` column).
+- Premier League `goals_for` / `goals_against` are NULL because that source gave no goal splits.
+- Saudi Pro League goal totals do not balance (+3 in total) because some clubs have played 14 games and others 15, so the figures are a mixed snapshot.
+- Club names are standardised so the same club matches across competitions (e.g. Bayern Munich, Atlético Madrid).
+- Data source: _add your source here_
+
