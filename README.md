@@ -9,10 +9,10 @@ I enjoy working on practical projects across different areas, including business
 This GitHub profile is where I share my projects, SQL scripts, analysis, and dashboards.
 
 ## Tools & Tech
-SQL and MySQL for database management and data analysis
-Microsoft Excel for data analysis
-Tableau and Power BI for data visualization
-Python for data analysis
+- SQL and MySQL for database management and data analysis
+- Microsoft Excel for data analysis
+- Tableau and Power BI for data visualization
+- Python for data analysis
 
 ## A Bit About Me
 - 🎓 Electrical and Electronics Engineering graduate
